@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211d19">
+  <meta name="description" content="Portfolio d’El Hadji Mamadou Lo — étudiant en BTS SIO, futur data scientist.">
+  <title>El Hadji Mamadou Lo — Portfolio</title>
+  <style>
+    :root {
+      --bg: #211d19;
+      --panel: #2a2520;
+      --panel-2: #332c25;
+      --ink: #f4eee6;
+      --soft: #c5b9ab;
+      --muted: #a89a89;
+      --line: #51473d;
+      --accent: #d4b28f;
+      --accent-deep: #96785d;
+      --display: Impact, "Arial Narrow", "Liberation Sans Narrow", sans-serif;
+      --body: Arial, "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    .skip { position: absolute; left: -9999px; top: 10px; z-index: 10; padding: 10px 14px; color: var(--bg); background: var(--ink); }
+    .skip:focus { left: 12px; }
+    .wrap { width: min(1180px, calc(100% - 72px)); margin-inline: auto; }
+    .topbar { border-bottom: 1px solid var(--line); }
+    .topbar-inner { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--accent-deep); color: var(--accent); font: 18px/1 var(--display); letter-spacing: .04em; }
+    .brand-name { display: block; font-size: 14px; font-weight: 700; letter-spacing: .1em; }
+    .brand-sub { display: block; color: var(--muted); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav a { color: var(--soft); text-decoration: none; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; transition: color .2s ease; }
+    nav a:hover { color: var(--accent); }
+    .cover { min-height: min(800px, calc(100svh - 76px)); display: flex; align-items: center; padding: 72px 0 68px; position: relative; border-bottom: 1px solid var(--line); }
+    .cover:after { content: ""; position: absolute; right: max(36px, calc((100vw - 1180px) / 2)); top: 50%; width: 68px; height: 1px; background: var(--accent); }
+    .cover:before { content: ""; position: absolute; right: max(36px, calc((100vw - 1180px) / 2)); top: calc(50% - 5px); width: 10px; height: 10px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); transform: rotate(45deg); }
+    .cover-content { width: 100%; }
+    .micro { margin: 0 0 25px; color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .cover-title { margin: 0 0 23px; font: clamp(66px, 14vw, 190px)/.83 var(--display); letter-spacing: -.015em; text-transform: uppercase; }
+    .cover-name { margin: 0; color: var(--soft); font: clamp(17px, 2.1vw, 25px)/1.35 var(--body); letter-spacing: .12em; text-transform: uppercase; }
+    .cover-bottom { margin-top: 58px; padding-top: 17px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 14px; letter-spacing: .06em; }
+    .cover-bottom a { text-decoration: none; }
+    .cover-bottom a:hover { color: var(--accent); }
+    .section { padding: 108px 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 42px; }
+    .section-index { flex: 0 0 auto; color: var(--accent); font: 17px/1 var(--display); letter-spacing: .08em; }
+    .section-label { margin: 0 0 13px; color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h2, h3, p { margin-top: 0; }
+    .display-heading { margin: 0; font: clamp(48px, 9vw, 124px)/.9 var(--display); letter-spacing: -.005em; text-transform: uppercase; }
+    .display-heading span { color: var(--accent); }
+    .toc { padding: 68px 0 73px; border-bottom: 1px solid var(--line); }
+    .toc-heading { margin: 0 0 27px; color: var(--muted); font-size: 14px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .toc-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .toc-link { min-height: 76px; display: flex; align-items: center; gap: 12px; padding: 17px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; transition: background .18s ease; }
+    .toc-link:hover { background: var(--panel); }
+    .toc-link b { color: var(--accent); font: 15px/1 var(--display); }
+    .toc-link span { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .intro-grid { display: grid; grid-template-columns: .46fr 1.54fr; gap: 60px; align-items: start; }
+    .intro-copy { max-width: 790px; margin: 0; color: var(--soft); font-size: clamp(20px, 2.6vw, 31px); line-height: 1.45; }
+    .intro-copy strong { color: var(--ink); font-weight: 600; }
+    .about-grid { display: grid; grid-template-columns: 1fr .9fr; gap: 72px; align-items: end; }
+    .about-title { margin: 0; font: clamp(62px, 10vw, 138px)/.82 var(--display); letter-spacing: -.01em; text-transform: uppercase; }
+    .about-title span { display: block; color: var(--accent); }
+    .about-copy { max-width: 510px; color: var(--soft); font-size: 16px; line-height: 1.8; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .pullquote { margin: 27px 0 0; padding: 18px 0 18px 20px; border-left: 1px solid var(--accent); color: var(--ink); font-size: 15px; }
+    .education-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+    .education-card { min-height: 218px; padding: 28px 24px 25px 0; border-bottom: 1px solid var(--line); }
+    .education-card + .education-card { padding-left: 24px; border-left: 1px solid var(--line); }
+    .year { display: block; margin-bottom: 25px; color: var(--accent); font: 29px/1 var(--display); letter-spacing: .04em; }
+    .education-card h3 { margin-bottom: 10px; font-size: 17px; line-height: 1.45; }
+    .education-card p { margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .skill-panel { min-height: 255px; padding: 32px; background: var(--bg); }
+    .skill-panel h3 { margin-bottom: 24px; font: clamp(28px, 4vw, 44px)/1 var(--display); text-transform: uppercase; }
+    .skill-panel p { max-width: 440px; margin-bottom: 0; color: var(--soft); font-size: 15px; line-height: 1.8; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px; }
+    .skill-tags span { padding: 7px 10px; border: 1px solid var(--line); color: var(--soft); font-size: 14px; letter-spacing: .03em; }
+    .experience-list { border-top: 1px solid var(--line); }
+    .experience-row { display: grid; grid-template-columns: .34fr .72fr 1.3fr; gap: 30px; padding: 27px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    .experience-date { color: var(--accent); font: 20px/1.2 var(--display); letter-spacing: .04em; }
+    .experience-row h3 { margin: 0; font-size: 17px; line-height: 1.45; }
+    .experience-row p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .project-intro { display: grid; grid-template-columns: .8fr 1.2fr; gap: 42px; align-items: end; margin-bottom: 57px; }
+    .project-intro p { max-width: 480px; margin: 0; color: var(--soft); font-size: 16px; line-height: 1.75; }
+    .project { display: grid; grid-template-columns: .75fr 1.25fr; gap: 60px; padding: 46px 0; border-top: 1px solid var(--line); }
+    .project:nth-of-type(even) { grid-template-columns: 1.25fr .75fr; }
+    .project:nth-of-type(even) .project-main { order: 2; }
+    .project-number { margin: 0 0 12px; color: var(--accent); font: clamp(56px, 9vw, 112px)/.8 var(--display); }
+    .project-kind { margin: 0; color: var(--muted); font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .project-main h3 { max-width: 760px; margin: 0 0 15px; font: clamp(34px, 5.4vw, 68px)/.98 var(--display); text-transform: uppercase; }
+    .project-main .project-date { margin-bottom: 17px; color: var(--accent); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+    .project-main > p:not(.project-date) { max-width: 700px; color: var(--soft); font-size: 15px; line-height: 1.8; }
+    .project-points { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 21px; }
+    .project-points span { padding: 6px 10px; border: 1px solid var(--line); color: var(--soft); font-size: 14px; }
+    .contact { min-height: 590px; display: flex; align-items: center; padding: 86px 0; }
+    .contact-inner { width: 100%; }
+    .contact-title { margin: 0 0 18px; font: clamp(70px, 16vw, 210px)/.8 var(--display); letter-spacing: -.02em; text-transform: uppercase; }
+    .contact-title span { display: block; color: var(--accent); }
+    .contact-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; margin-top: 48px; padding-top: 21px; border-top: 1px solid var(--line); }
+    .contact-meta { color: var(--soft); font-size: 14px; }
+    .contact-meta p { margin-bottom: 7px; }
+    .contact-meta a { text-decoration-color: var(--accent-deep); text-underline-offset: 4px; }
+    .socials { display: flex; flex-wrap: wrap; gap: 23px; }
+    .socials a { color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: .1em; text-decoration: none; text-transform: uppercase; }
+    .socials a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    footer { padding: 19px 0 25px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; letter-spacing: .07em; text-transform: uppercase; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 820px) {
+      .wrap { width: min(100% - 48px, 680px); }
+      .cover:after, .cover:before { display: none; }
+      .intro-grid { grid-template-columns: 1fr; gap: 22px; }
+      .about-grid { grid-template-columns: 1fr; gap: 33px; }
+      .education-grid { grid-template-columns: 1fr; }
+      .education-card, .education-card + .education-card { min-height: 0; padding: 24px 0; border-left: 0; }
+      .year { margin-bottom: 13px; }
+      .project-intro { grid-template-columns: 1fr; gap: 22px; }
+      .project, .project:nth-of-type(even) { grid-template-columns: .35fr 1fr; gap: 28px; }
+      .project:nth-of-type(even) .project-main { order: 0; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 36px); }
+      .topbar-inner { min-height: auto; padding: 14px 0 12px; align-items: flex-start; flex-direction: column; gap: 15px; }
+      nav { width: 100%; gap: 17px; overflow-x: auto; padding-bottom: 3px; }
+      nav a { flex: 0 0 auto; font-size: 14px; }
+      .cover { min-height: 590px; min-height: min(680px, calc(100svh - 125px)); padding: 62px 0 42px; }
+      .micro { font-size: 14px; line-height: 1.6; }
+      .cover-title { font-size: clamp(54px, 15.2vw, 90px); line-height: .87; }
+      .cover-name { font-size: 15px; letter-spacing: .08em; }
+      .cover-bottom { margin-top: 45px; flex-direction: column; gap: 6px; font-size: 14px; }
+      .section { padding: 75px 0; }
+      .section-head { margin-bottom: 30px; }
+      .display-heading { font-size: clamp(51px, 15vw, 78px); }
+      .toc { padding: 48px 0; }
+      .toc-grid { grid-template-columns: 1fr 1fr; }
+      .toc-link { min-height: 66px; padding: 12px 10px; gap: 9px; }
+      .toc-link span { font-size: 14px; letter-spacing: .04em; }
+      .intro-copy { font-size: 20px; }
+      .about-title { font-size: clamp(60px, 17vw, 90px); }
+      .skills-grid { grid-template-columns: 1fr; }
+      .skill-panel { min-height: 0; padding: 23px; }
+      .skill-panel h3 { margin-bottom: 17px; font-size: 34px; }
+      .experience-row { grid-template-columns: 76px 1fr; gap: 12px 18px; padding: 22px 0; }
+      .experience-date { font-size: 17px; }
+      .experience-row h3 { font-size: 16px; }
+      .experience-row p { grid-column: 2; font-size: 14px; }
+      .project { grid-template-columns: 1fr !important; gap: 17px; padding: 31px 0; }
+      .project-number { font-size: 62px; }
+      .project-main h3 { font-size: clamp(35px, 10vw, 50px); }
+      .project-main > p:not(.project-date) { font-size: 14px; }
+      .contact { min-height: 500px; padding: 70px 0; }
+      .contact-title { font-size: clamp(70px, 18vw, 120px); }
+      .contact-row { align-items: flex-start; flex-direction: column; gap: 22px; margin-top: 37px; }
+      .socials { gap: 18px; }
+      .footer-row { flex-direction: column; gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#accueil" aria-label="Accueil — El Hadji Mamadou Lo">
+        <span class="brand-mark" aria-hidden="true">LO</span>
+        <span><span class="brand-name">EL HADJI MAMADOU LO</span><span class="brand-sub">Portfolio étudiant</span></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#introduction">Introduction</a><a href="#formation">Formation</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu">
+    <section class="cover" id="accueil">
+      <div class="wrap cover-content">
+        <p class="micro">Bienvenue dans mon</p>
+        <h1 class="cover-title">Portfolio</h1>
+        <p class="cover-name">El Hadji Mamadou Lo</p>
+        <div class="cover-bottom"><span>BTS SIO · Option SISR · 1re année</span><a href="mailto:elhadjimamadoulo22@gmail.com">elhadjimamadoulo22@gmail.com</a></div>
+      </div>
+    </section>
+​
+    <section class="toc" aria-labelledby="toc-title">
+      <div class="wrap">
+        <h2 class="toc-heading" id="toc-title">Sommaire · explorer le portfolio</h2>
+        <div class="toc-grid">
+          <a class="toc-link" href="#introduction"><b>01</b><span>Introduction</span></a>
+          <a class="toc-link" href="#apropos"><b>02</b><span>À propos</span></a>
+          <a class="toc-link" href="#formation"><b>03</b><span>Formation</span></a>
+          <a class="toc-link" href="#competences"><b>04</b><span>Compétences</span></a>
+          <a class="toc-link" href="#experience"><b>05</b><span>Expérience pratique</span></a>
+          <a class="toc-link" href="#projets"><b>06</b><span>Projets</span></a>
+          <a class="toc-link" href="#contact"><b>07</b><span>Contact</span></a>
+          <a class="toc-link" href="#merci"><b>08</b><span>Merci</span></a>
+        </div>
+      </div>
+    </section>
+​
+    <section class="section" id="introduction">
+      <div class="wrap intro-grid">
+        <div><p class="section-label">01 / Introduction</p><span class="section-index">01</span></div>
+        <p class="intro-copy">Étudiant en première année de <strong>BTS Services Informatiques aux Organisations</strong>, spécialité SISR, je développe mes compétences en programmation, systèmes et réseaux. Mon objectif est de poursuivre mon parcours vers la <strong>data science</strong> et d’apprendre à transformer des données en analyses utiles.</p>
+      </div>
+    </section>
+​
+    <section class="section" id="apropos">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">02 / À propos</p><h2 class="display-heading">Qui suis-<span>je ?</span></h2></div><span class="section-index">02</span></div>
+        <div class="about-grid">
+          <h3 class="about-title">El Hadji<span>Mamadou Lo</span></h3>
+          <div class="about-copy">
+            <p>Je suis étudiant en informatique et je construis mon parcours étape par étape. Ma formation en BTS SIO, option SISR, m’apporte des bases en systèmes, réseaux et programmation.</p>
+            <p>J’aime apprendre par la pratique, résoudre des problèmes et collaborer sur des projets. À terme, je souhaite mobiliser ces compétences pour explorer et comprendre les données.</p>
+            <blockquote class="pullquote">Mon cap : progresser de l’informatique vers la data science, un projet après l’autre.</blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+​
+    <section class="section" id="formation">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">03 / Parcours</p><h2 class="display-heading">Formation</h2></div><span class="section-index">03</span></div>
+        <div class="education-grid">
+          <article class="education-card"><span class="year">2026 — EN COURS</span><h3>BTS Services Informatiques aux Organisations</h3><p>Lycée René Descartes · Champs-sur-Marne<br>Option SISR · depuis septembre 2026</p></article>
+          <article class="education-card"><span class="year">2025 — 2026</span><h3>Bachelor Science Informatique Numérique</h3><p>EPSI · Courbevoie<br>Septembre 2025 — avril 2026</p></article>
+          <article class="education-card"><span class="year">2024 — 2025</span><h3>Baccalauréat général</h3><p>Lycée Cheikh Hamidou Kane · Dakar<br>Mathématiques, physique-chimie et SVT</p></article>
+        </div>
+      </div>
+    </section>
+​
+    <section class="section" id="competences">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">04 / Compétences personnelles</p><h2 class="display-heading">Pratique <span>&</span> progrès</h2></div><span class="section-index">04</span></div>
+        <div class="skills-grid">
+          <article class="skill-panel"><h3>En pratique</h3><p>Des bases mises en œuvre dans mes travaux scolaires et projets informatiques.</p><div class="skill-tags"><span>Python · POO</span><span>HTML · CSS · PHP</span><span>MySQL</span><span>Git · GitHub</span><span>Linux</span><span>VLAN & réseaux</span><span>Virtualisation</span></div></article>
+          <article class="skill-panel"><h3>Mon prochain cap</h3><p>Je souhaite approfondir progressivement les compétences utiles en data science. Ce sont mes objectifs d’apprentissage, pas encore des acquis.</p><div class="skill-tags"><span>Python pour les données</span><span>Statistiques</span><span>Pandas</span><span>Visualisation</span><span>Machine learning</span></div></article>
+        </div>
+        <p style="margin:18px 0 0;color:var(--muted);font-size:14px">Langues : anglais B2 · allemand A1</p>
+      </div>
+    </section>
+​
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-label">05 / Expérience pratique</p><h2 class="display-heading">Apprendre <span>en</span> faisant</h2></div><span class="section-index">05</span></div>
+        <div class="experience-list">
+          <article class="experience-row"><span class="experience-date">2026</span><h3>Projet RPG en équipe · EPSI</h3><p>Conception collective d’un jeu de combat en Python. Organisation du code en programmation orientée objet et travail avec GitHub au sein d’une équipe de cinq.</p></article>
+          <article class="experience-row"><span class="experience-date">2026</span><h3>Infrastructure réseau · EPSI</h3><p>Conception d’une infrastructure segmentée, schémas HLD/LLD, configuration de VLAN et déploiement de serveurs Debian virtualisés.</p></article>
+          <article class="experience-row"><span class="experience-date">2026</span><h3>Postes de travail virtuels · EPSI</h3><p>Installation et configuration d’environnements Ubuntu et Windows avec VMware Workstation et VirtualBox.</p></article>
+        </div>
+      </div>
+    </section>
+​
+    <section class="section" id="projets">
+      <div class="wrap">
+        <div class="project-intro"><div><p class="section-label">06 / Sélection de travaux</p><h2 class="display-heading">Portfolio <span>projets</span></h2></div><p>Quelques réalisations académiques qui illustrent mon parcours actuel en programmation, systèmes et réseaux.</p></div>
+        <article class="project">
+          <div><p class="project-number">01</p><p class="project-kind">Python · programmation orientée objet</p></div>
+          <div class="project-main"><p class="project-date">EPSI Paris · Mars–avril 2026 · Équipe de 5</p><h3>Jeu RPG au tour par tour</h3><p>Développement d’un jeu de combat inspiré de Donjons & Dragons, dans lequel des personnages historiques des royaumes du Sénégal affrontent des créatures mythiques africaines.</p><p>J’ai participé à la conception d’une architecture orientée objet avec héritage et polymorphisme, ainsi qu’à la mise en place du moteur de combat : initiative, dégâts, résistances et effets de statut.</p><div class="project-points"><span>Python</span><span>POO</span><span>Git</span><span>GitHub</span><span>Travail en équipe</span></div></div>
+        </article>
+        <article class="project">
+          <div><p class="project-number">02</p><p class="project-kind">Réseaux · systèmes Linux</p></div>
+          <div class="project-main"><p class="project-date">EPSI Paris · Janvier–février 2026</p><h3>Infrastructure réseau sécurisée</h3><p>Conception d’une infrastructure réseau fonctionnelle avec segmentation et plan d’adressage. Le projet comprenait des schémas HLD/LLD, la configuration de VLAN et l’administration de serveurs Linux Debian virtualisés.</p><div class="project-points"><span>Réseaux</span><span>VLAN</span><span>Debian</span><span>Virtualisation</span></div></div>
+        </article>
+        <article class="project">
+          <div><p class="project-number">03</p><p class="project-kind">Systèmes · virtualisation</p></div>
+          <div class="project-main"><p class="project-date">EPSI Paris · Mars 2026</p><h3>Configuration de postes virtuels</h3><p>Installation et configuration de machines virtuelles Ubuntu et Windows. Travail sur la gestion des snapshots, les mises à jour système et le bon fonctionnement des environnements de travail.</p><div class="project-points"><span>Ubuntu</span><span>Windows</span><span>VMware</span><span>VirtualBox</span></div></div>
+        </article>
+      </div>
+    </section>
+​
+    <section class="contact" id="contact">
+      <div class="wrap contact-inner">
+        <p class="section-label">07 / Contact</p>
+        <h2 class="contact-title">Parlons<span>ensemble.</span></h2>
+        <div class="contact-row">
+          <div class="contact-meta"><p>El Hadji Mamadou Lo</p><p><a href="mailto:elhadjimamadoulo22@gmail.com">elhadjimamadoulo22@gmail.com</a></p></div>
+          <div class="socials"><a href="https://github.com/elhadji-lo" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://linkedin.com/in/elhadjimamadoulo" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:elhadjimamadoulo22@gmail.com">Email ↗</a></div>
+        </div>
+      </div>
+    </section>
+​
+    <section class="section" id="merci" style="padding:54px 0">
+      <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:20px"><p style="margin:0;color:var(--accent);font:clamp(38px,8vw,84px)/.9 var(--display);text-transform:uppercase">Merci d’être passé.</p><span class="section-index">08 / 08</span></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-row"><span>El Hadji Mamadou Lo · Portfolio</span><span>Une page à faire grandir au fil des projets.</span></div></footer>
+</body>
+</html>
+​
